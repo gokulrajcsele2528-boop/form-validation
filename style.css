@@ -1,0 +1,311 @@
+/* ============================================================
+   CodeCheck — design tokens
+   ============================================================ */
+:root {
+  --bg: #0a0e0c;
+  --surface: #101513;
+  --surface-2: #161d1a;
+  --border: #223028;
+  --ink: #e6f2ec;
+  --ink-dim: #7f9a8c;
+
+  --pass: #4ade80;   /* valid field */
+  --fail: #f87171;   /* invalid field */
+  --warn: #fbbf24;   /* touched, not yet valid */
+  --idle: #3a4a42;   /* untouched */
+
+  --radius: 12px;
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", "Consolas", monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  min-height: 100vh;
+}
+
+/* faint scanline texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 3px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+a { color: var(--pass); }
+
+/* ============================================================
+   Page shell
+   ============================================================ */
+.top-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 20px 32px;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+}
+
+.top-bar .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--pass); box-shadow: 0 0 8px var(--pass); }
+
+.top-bar .brand {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.top-bar .tag {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+}
+
+.page-shell {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  margin-bottom: 36px;
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.4vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.hero h1 .cursor {
+  display: inline-block;
+  width: 3px;
+  height: 1em;
+  background: var(--pass);
+  margin-left: 4px;
+  animation: blink 1s step-end infinite;
+  vertical-align: text-bottom;
+}
+
+@keyframes blink { 50% { opacity: 0; } }
+
+.hero p {
+  color: var(--ink-dim);
+  margin-top: 10px;
+  max-width: 55ch;
+}
+
+/* ============================================================
+   Two-column grid: form + live console
+   ============================================================ */
+.layout-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+@media (max-width: 880px) {
+  .layout-grid { grid-template-columns: 1fr; }
+}
+
+/* ---- Form card ---- */
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 16px;
+}
+
+.field-full { grid-column: 1 / -1; }
+
+@media (max-width: 560px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  color: var(--ink-dim);
+  display: flex;
+  justify-content: space-between;
+}
+
+.field label .status-icon { font-size: 0.85rem; }
+
+.field input {
+  background: var(--surface-2);
+  border: 1px solid var(--idle);
+  border-radius: 8px;
+  padding: 11px 12px;
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-family: var(--font-body);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input:focus {
+  border-color: var(--ink-dim);
+}
+
+.field.state-valid input { border-color: var(--pass); }
+.field.state-invalid input { border-color: var(--fail); }
+
+.field .error-msg {
+  font-size: 0.76rem;
+  color: var(--fail);
+  min-height: 1em;
+  font-family: var(--font-mono);
+}
+
+/* password strength bar */
+.strength-bar {
+  height: 5px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.strength-bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--fail);
+  transition: width 0.2s ease, background 0.2s ease;
+}
+
+.strength-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+}
+
+.checkbox-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: var(--ink-dim);
+}
+
+.checkbox-row input { margin-top: 3px; accent-color: var(--pass); }
+
+.submit-btn {
+  margin-top: 6px;
+  width: 100%;
+  background: var(--idle);
+  color: var(--ink-dim);
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  cursor: not-allowed;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.submit-btn.ready {
+  background: var(--pass);
+  color: #06110c;
+  cursor: pointer;
+}
+
+.success-banner {
+  display: none;
+  margin-top: 16px;
+  background: rgba(74,222,128,0.08);
+  border: 1px solid var(--pass);
+  border-radius: 8px;
+  padding: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--pass);
+}
+
+.success-banner.show { display: block; }
+
+/* ---- Console panel ---- */
+.console-card {
+  background: #060908;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: sticky;
+  top: 24px;
+}
+
+.console-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.console-head span.dot { width: 9px; height: 9px; border-radius: 50%; }
+.console-head .dot.r { background: #f87171; }
+.console-head .dot.y { background: #fbbf24; }
+.console-head .dot.g { background: #4ade80; }
+
+.console-head .title {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-dim);
+}
+
+.console-body {
+  padding: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  line-height: 1.9;
+  min-height: 260px;
+}
+
+.console-line {
+  display: flex;
+  gap: 8px;
+  color: var(--idle);
+}
+
+.console-line .mark { width: 14px; flex-shrink: 0; }
+
+.console-line.pass { color: var(--pass); }
+.console-line.fail { color: var(--fail); }
+.console-line.warn { color: var(--warn); }
+
+.console-summary {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border);
+  color: var(--ink-dim);
+}
+
+.console-summary b { color: var(--ink); }

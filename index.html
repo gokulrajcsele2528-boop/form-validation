@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeCheck — Hackathon Registration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-bar">
+  <span class="dot"></span>
+  <span class="brand">CodeCheck</span>
+  <span class="tag">form-validation-engine v1.0</span>
+</div>
+
+<div class="page-shell">
+
+  <div class="hero">
+    <h1>Register for InnovateHack 2026<span class="cursor"></span></h1>
+    <p>Every field is validated live as you type — just like a linter checking your code. Fix the red, watch it turn green.</p>
+  </div>
+
+  <div class="layout-grid">
+
+    <!-- Form -->
+    <form class="form-card" id="regForm" novalidate>
+      <div class="form-grid">
+
+        <div class="field field-full" data-field="fullName">
+          <label for="fullName">Full name <span class="status-icon"></span></label>
+          <input type="text" id="fullName" placeholder="e.g. Priya Ramesh" autocomplete="off">
+          <span class="error-msg"></span>
+        </div>
+
+        <div class="field" data-field="email">
+          <label for="email">Email <span class="status-icon"></span></label>
+          <input type="text" id="email" placeholder="you@example.com" autocomplete="off">
+          <span class="error-msg"></span>
+        </div>
+
+        <div class="field" data-field="phone">
+          <label for="phone">Phone number <span class="status-icon"></span></label>
+          <input type="text" id="phone" placeholder="10-digit mobile number" autocomplete="off">
+          <span class="error-msg"></span>
+        </div>
+
+        <div class="field" data-field="age">
+          <label for="age">Age <span class="status-icon"></span></label>
+          <input type="text" id="age" placeholder="16 – 60" autocomplete="off">
+          <span class="error-msg"></span>
+        </div>
+
+        <div class="field" data-field="github">
+          <label for="github">GitHub profile URL <span class="status-icon"></span></label>
+          <input type="text" id="github" placeholder="https://github.com/yourname" autocomplete="off">
+          <span class="error-msg"></span>
+        </div>
+
+        <div class="field field-full" data-field="password">
+          <label for="password">Password <span class="status-icon"></span></label>
+          <input type="password" id="password" placeholder="Min 8 chars, upper, lower, number, symbol" autocomplete="off">
+          <div class="strength-bar"><span id="strengthFill"></span></div>
+          <span class="strength-label" id="strengthLabel">Strength: —</span>
+          <span class="error-msg"></span>
+        </div>
+
+        <div class="field field-full" data-field="confirmPassword">
+          <label for="confirmPassword">Confirm password <span class="status-icon"></span></label>
+          <input type="password" id="confirmPassword" placeholder="Re-enter your password" autocomplete="off">
+          <span class="error-msg"></span>
+        </div>
+
+        <div class="field-full checkbox-row">
+          <input type="checkbox" id="terms">
+          <label for="terms">I agree to the event rules and code of conduct.</label>
+        </div>
+
+      </div>
+
+      <button type="submit" class="submit-btn" id="submitBtn" disabled>./submit --register</button>
+
+      <div class="success-banner" id="successBanner">
+        ✓ Registration validated and submitted. Welcome to InnovateHack 2026, <span id="successName"></span>!
+      </div>
+    </form>
+
+    <!-- Live validation console -->
+    <div class="console-card">
+      <div class="console-head">
+        <span class="dot r"></span>
+        <span class="dot y"></span>
+        <span class="dot g"></span>
+        <span class="title">validation-console</span>
+      </div>
+      <div class="console-body" id="consoleBody">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
